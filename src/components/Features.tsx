@@ -1,33 +1,43 @@
 import { motion } from "framer-motion";
-import { Zap, Shield, Layers, Sparkles } from "lucide-react";
+import { Code, Palette, Database, Smartphone, Globe, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
-const features = [
+const skills = [
+  {
+    icon: Code,
+    title: "Frontend Development",
+    description: "React, TypeScript, Next.js, Vue.js with modern CSS frameworks and animations.",
+  },
+  {
+    icon: Palette,
+    title: "UI/UX Design",
+    description: "Creating beautiful, intuitive interfaces with Figma, Adobe XD, and design systems.",
+  },
+  {
+    icon: Database,
+    title: "Backend & APIs",
+    description: "Node.js, Express, REST & GraphQL APIs with database optimization.",
+  },
+  {
+    icon: Smartphone,
+    title: "Responsive Design",
+    description: "Mobile-first approach ensuring seamless experiences across all devices.",
+  },
+  {
+    icon: Globe,
+    title: "Web Performance",
+    description: "Optimization techniques for lightning-fast load times and smooth interactions.",
+  },
   {
     icon: Zap,
-    title: "Lightning Fast",
-    description: "Built with modern technologies for blazing fast performance and smooth animations.",
-  },
-  {
-    icon: Shield,
-    title: "Secure by Default",
-    description: "Enterprise-grade security with best practices built into every component.",
-  },
-  {
-    icon: Layers,
-    title: "Modular Design",
-    description: "Flexible architecture that scales with your needs and adapts to any project.",
-  },
-  {
-    icon: Sparkles,
-    title: "Beautiful UI",
-    description: "Stunning interfaces with smooth morph transitions and modern aesthetics.",
+    title: "Modern Tools",
+    description: "Git, Docker, CI/CD, cloud platforms, and cutting-edge development workflows.",
   },
 ];
 
 export const Features = () => {
   return (
-    <section className="relative py-32 px-6">
+    <section id="skills" className="relative py-32 px-6 bg-gradient-to-b from-background to-primary/5">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -37,17 +47,17 @@ export const Features = () => {
           className="text-center mb-20"
         >
           <h2 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
-            Why Choose Us
+            Skills & Expertise
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Everything you need to build amazing products with confidence
+            A comprehensive toolkit for building exceptional digital experiences
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skills.map((skill, index) => (
             <motion.div
-              key={feature.title}
+              key={skill.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -76,15 +86,15 @@ export const Features = () => {
                     }}
                     transition={{ duration: 0.5 }}
                   >
-                    <feature.icon className="w-7 h-7 text-primary" />
+                    <skill.icon className="w-7 h-7 text-primary" />
                   </motion.div>
                   
                   <h3 className="text-2xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors duration-300">
-                    {feature.title}
+                    {skill.title}
                   </h3>
                   
                   <p className="text-muted-foreground leading-relaxed">
-                    {feature.description}
+                    {skill.description}
                   </p>
                 </div>
               </Card>

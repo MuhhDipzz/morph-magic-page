@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Mail, MessageSquare } from "lucide-react";
 
 export const CTA = () => {
   return (
-    <section className="relative py-32 px-6 overflow-hidden">
+    <section id="contact" className="relative py-32 px-6 overflow-hidden bg-gradient-to-b from-primary/5 to-background">
       {/* Animated Background */}
       <motion.div
         className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-background"
@@ -47,7 +47,7 @@ export const CTA = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent"
           >
-            Ready to Get Started?
+            Let's Create Together
           </motion.h2>
 
           <motion.p
@@ -57,8 +57,8 @@ export const CTA = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto"
           >
-            Join thousands of developers who are already building the future
-            with our platform
+            Have a project in mind? I'd love to hear about it. Let's discuss how
+            we can bring your ideas to life with exceptional design and development.
           </motion.p>
 
           <motion.div
@@ -72,8 +72,8 @@ export const CTA = () => {
               size="lg"
               className="group relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_hsl(var(--primary)/0.6)]"
             >
-              Start Building
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <Mail className="mr-2 w-5 h-5" />
+              Send Email
             </Button>
 
             <Button
@@ -81,7 +81,8 @@ export const CTA = () => {
               variant="outline"
               className="bg-background/50 backdrop-blur-sm border-primary/20 hover:bg-primary/10 hover:border-primary/40 transition-all duration-300"
             >
-              View Documentation
+              <MessageSquare className="mr-2 w-5 h-5" />
+              Schedule Call
             </Button>
           </motion.div>
         </motion.div>
